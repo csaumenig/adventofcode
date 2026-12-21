@@ -1,18 +1,16 @@
 from __future__ import annotations
 from models.rpg import Spell, Warrior, Wizard, Player
+import heapq
 
 YEAR = 2015
 DAY = 22
 
-spell_book = {
-    # Spell('armor', 'cost', 'damage', 'effect_length', 'health', 'mana', 'name'
-    Spell(armor=0, cost=53, damage=4, effect_length=0, health=0, mana=0, name='Magic Missile'),
-    Spell(armor=0, cost=73, damage=2, effect_length=0, health=2, mana=0, name='Drain'),
-    Spell(armor=7, cost=113, damage=0, effect_length=6, health=0, mana=0, name='Shield'),
-    Spell(armor=0, cost=173, damage=3, effect_length=6, health=0, mana=0, name='Poison'),
-    Spell(armor=0, cost=229, damage=0, effect_length=5, health=0, mana=101, name='Recharge')
-}
-
+spell_book = []
+heapq.heappush(spell_book, (53, Spell(armor=0, cost=53, damage=4, effect_length=0, health=0, mana=0, name='Magic Missile')))
+heapq.heappush(spell_book, (73, Spell(armor=0, cost=73, damage=2, effect_length=0, health=2, mana=0, name='Drain')))
+heapq.heappush(spell_book, (113, Spell(armor=7, cost=113, damage=0, effect_length=6, health=0, mana=0, name='Shield')))
+heapq.heappush(spell_book, (173, Spell(armor=0, cost=173, damage=3, effect_length=6, health=0, mana=0, name='Poison')))
+heapq.heappush(spell_book, (229, Spell(armor=0, cost=229, damage=0, effect_length=5, health=0, mana=101, name='Recharge')))
 
 def get_spell_by_name(name: str) -> Spell:
     for spell in spell_book:
@@ -26,7 +24,6 @@ def report(player_1: Player,
         print(f'{p.name} has {p.hit_points} hit points, {p.armor} armor, {p.mana} mana.')
 
 def choose_spell(player1: Player) -> Spell:
-
     return get_spell_by_name('Magic Missile')
 
 
@@ -93,6 +90,7 @@ def example1():
     player_hit_points=10
     player_mana=250
 
+
     first_script = ['Poison', 'Magic Missile']
 
     player_1 = Wizard(name='Mario', hit_points=player_hit_points, mana=player_mana)
@@ -138,5 +136,5 @@ def part1():
 
 if __name__ == '__main__':
     # example1()
-    example2()
-    # part1()
+    # example2()
+    part1()

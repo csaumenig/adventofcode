@@ -141,6 +141,34 @@ def all_comb_to_k(items: list,
     return combos
 
 
+def is_empty(s) -> bool:
+    if not s:
+        return True
+
+    if type(s) == str:
+        if s.strip() == "":
+            return True
+    elif type(s) == dict:
+        if len(s.keys()) == 0:
+            return True
+    elif type(s) == list:
+        if len(s) == 0:
+            return True
+    else:
+        raise ValueError("Unknown type")
+
+    return False
+
+
+from typing import Any
+def count_list_items(l: list) -> dict[Any, int]:
+    counts: dict[Any, int] = {}
+    if not is_empty(l):
+        for item in l:
+            counts.update({item: counts.get(item, 0) + 1})
+    return counts
+
+
 if __name__ == '__main__':
     bins = ['100', '010', '00000000001', '101', '000000000001011', '1111', '000000000010110']
     print(''.join([f'{b} => {bin_to_dec(b)}\n' for b in bins]))
