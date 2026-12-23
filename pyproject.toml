@@ -1,0 +1,56 @@
+[tool.uv]
+required-version = ">=0.14.0, <0.15.0"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[project]
+name = "adventofcode"
+version = "0.1.0"
+description = "The Advent of Code challenges in python"
+readme = "README.md"
+authors = [
+    { name = "Chris Saumenig", email = "chris.saumenig@gmail.com" }
+]
+keywords = ["AdventOfCode", "advent"]
+requires-python = ">=3.12"
+classifiers = [
+    "Development Status :: - Development / Stable",
+    "Intended Audience :: Developers",
+    "Topic :: Puzzles/Challenges",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.12"
+]
+dependencies = [
+    "binarytree==6.5.1",
+    "numpy==2.6.0rc1",
+    "regex==2026.12.19",
+    "pulp==4.3.1"
+]
+
+[dependency-groups]
+dev = [
+    {include-group = "test"}
+]
+test = [
+    "mock==5.2.0",
+    "nose==1.3.7",
+    "pytest==8.4.2",
+    "pytest-cov==7.0.0",
+    "pytest-html==4.1.1",
+    "pytest-mock",
+    "requests-mock==1.12.1",
+    "ruff==0.14.0",
+    "vulture==2.16"
+]
+
+[project.urls]
+"Homepage" = "https://github.com/csaumenig/adventofcode"
+
+
+
+[project.scripts]
+adventofcode = "adventofcode:main"
+
+

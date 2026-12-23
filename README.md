@@ -2,7 +2,7 @@
 Code for Advent Of Code Challenge [https://adventofcode.com/]
 
 ## Python Info
-* Python 3.9.0
+* Python 3.12.16
 * pip 21.3.1
 * setuptools 59.4.0
 
