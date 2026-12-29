@@ -51,7 +51,7 @@ def part2(file_name: str):
 
 
 if __name__ == "__main__":
-    # part1('../../resources/2022/inputd3-a.txt')
+    # part1('../../resources/2022/inputd3-1sq-1.txt')
     part1("../../../resources/2022/inputd3.txt")
-    # part2('../../resources/2022/inputd3-a.txt')
+    # part2('../../resources/2022/inputd3-1sq-1.txt')
     part2("../../../resources/2022/inputd3.txt")

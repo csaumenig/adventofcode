@@ -154,18 +154,7 @@ class Grid:
 
     @staticmethod
     def new_from_file(file_name: str) -> Grid:
-        cols = 0
-        rows = 0
-        tmp: list[str] = []
-        with open(file_name, "r") as f:
-            for l in f.readlines():
-                line = l.strip()
-                if line != "":
-                    rows += 1
-                    tmp.append(line)
 
-                if cols == 0:
-                    cols = len(line)
         g = Grid(rows, cols)
         g.read_file(tmp)
         return g
@@ -226,6 +215,9 @@ class GridXY:
     def value(self, point: Point) -> Any:
         return self._dict.get(point)
 
+    def cells_by_value(self, value: Any) -> list[Point]:
+        return [p for p, v in self._dict.items() if v == value]
+
     def cells_by_value_bounded(
         self, value: Any, max_col: int = -1, max_row: int = -1
     ) -> list[Point]:
@@ -240,24 +232,6 @@ class GridXY:
             if v == value:
                 l.append(p)
         return l
-
-    @staticmethod
-    def new_from_file(file_name: str) -> GridXY:
-        _cols = 0
-        _rows = 0
-        tmp: list[str] = []
-        with open(file_name, "r") as f:
-            for l in f.readlines():
-                line = l.strip()
-                if line != "":
-                    _rows += 1
-                    tmp.append(line)
-
-                if _cols == 0:
-                    _cols = len(line)
-        g = GridXY(_rows, _cols)
-        g.read_file(tmp)
-        return g
 
     def read_file(self, file_lines: list[str]) -> None:
         y1: int = 0
@@ -290,6 +264,10 @@ class Point:
         return self.__repr__()
 
     def __key__(self) -> tuple[int, int]:
+        return self._x, self._y
+
+    @property
+    def as_tuple(self) -> tuple[int, int]:
         return self._x, self._y
 
     @property
@@ -377,3 +355,56 @@ class Point3D:
             ):
                 return True
         return False
+
+
+class Square:
+    def __init__(self,
+                 corners: tuple[Point, Point, Point, Point]) -> None:
+        self._corners = sorted(corners, key=lambda p: (p.x, p.y))
+
+    def __eq__(self, other) -> bool:
+        if isinstance(other, Square):
+            return self.__key__() == other.__key__()
+        return NotImplemented
+
+    def __hash__(self) -> int:
+        return hash(self.__key__())
+
+    def __repr__(self) -> str:
+        return f"Square(corners={self._corners})"
+
+    def __str__(self) -> str:
+        return self.__repr__()
+
+    def __key__(self) -> tuple[Point, Point, Point, Point]:
+        return self._corners[0], self._corners[1], self._corners[2], self._corners[3]
+
+
+def new_grid_from_file(file_name: str) -> Grid:
+    rows, cols, file_lines = _def_from_file(file_name)
+    g = Grid(rows, cols)
+    g.read_file(file_lines)
+    return g
+
+
+def new_gridxy_from_file(file_name: str) -> GridXY:
+    rows, cols, file_lines = _def_from_file(file_name)
+    g = GridXY(rows, cols)
+    g.read_file(file_lines)
+    return g
+
+
+def _def_from_file(file_name: str) -> tuple[int, int, list[str]]:
+    _cols = 0
+    _rows = 0
+    _file_lines: list[str] = []
+    with open(file_name, "r") as f:
+        for l in f.readlines():
+            line = l.strip()
+            if line != "":
+                _rows += 1
+                _file_lines.append(line)
+
+            if _cols == 0:
+                _cols = len(line)
+    return _cols, _rows, _file_lines
