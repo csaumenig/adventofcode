@@ -41,59 +41,51 @@ def min_pattern(final_str: str) -> str:
             min_ins = len(m_p)
     return min_p
 
-    # patterns = gen_patterns(l)
-    # works = [l]
-    # goal_len = len(l)
-    # my_len = 1
-    #
-    # for p in patterns:
-    #     n = math.floor(goal_len/len(p))
-    #     my_s = p * n
-    #     d = goal_len - len(my_s)
-    #     if d > 0:
-    #         my_s = my_s + p[:d]
-    #
-    #     if my_s == l:
-    #         works.append(p)
+# with open(f"../../../resources/{YEAR}/inputd{DAY}.txt", "r") as f:
+#     test_string = f.read()
+#     solutions = []
+#     total = 0
+#     i = 1
+#     for l in [line.strip() for line in test_string.split("\n")]:
+#         char_counts = count_chars(l)
+#         if len(char_counts) == 1 or (len(char_counts) == 2 and "?" in char_counts):
+#             solutions.append((l, 1))
+#             print(f"{i}: {l} = 1")
+#             total += 1
+#         else:
+#             min_solution = len(l)
+#             strings = unknown(l)
+#             for s in strings:
+#                 s_counts = count_chars(s)
+#                 if len(s_counts) == 1 or (len(s_counts) == 2 and "?" in s_counts):
+#                     min_solution = 1
+#                     break
+#                 else:
+#                     m_pattern = min_pattern(s)
+#                     min_solution = min(min_solution, len(m_pattern))
+#             solutions.append((l, min_solution))
+#             print(f"{i}: {l} = {min_solution}")
+#             total += min_solution
+#         i += 1
+#     print(f"Day {DAY} Part 1: {total}")
 
+with open(f"../../../resources/{YEAR}/inputd{DAY}-b.txt", "r") as f:
+    test_string = f.read().replace("\n", "").strip()
+    total = 0
 
-
-
-    # return sorted(m_patterns, key=lambda y: (len(y), y))
-
-
-# l = "???"
-# strings = unknown(l)
-# for s in strings:
-#     print(f'{s}: {min_pattern(s)}')
-
-
-with open(f"../../../resources/{YEAR}/inputd{DAY}.txt", "r") as f:
-    from collections import Counter
-    test_string = f.read()
-    solutions = {}
-    i = 1
-    for l in [line.strip() for line in test_string.split("\n")]:
-        char_counts = count_chars(l)
-        if len(char_counts) == 1 or (len(char_counts) == 2 and "?" in char_counts):
-            solutions[l] = 1
-            print(f"{i}: {l} = {solutions[l]}")
-        else:
-            min_solution = len(l)
-            strings = unknown(l)
-            for s in strings:
-                s_counts = count_chars(s)
-                if len(s_counts) == 1 or (len(s_counts) == 2 and "?" in s_counts):
-                    min_solution = 1
-                    break
-                else:
-                    m_pattern = min_pattern(s)
-                    min_solution = min(min_solution, len(m_pattern))
-            solutions[l] = min_solution
-            print(f"{i}: {l} = {solutions[l]}")
-        i += 1
-
-    from pprint import pp
-    pp(solutions)
-
-    print(f"Day {DAY} Part 1: {sum(solutions.values())}")
+    char_counts = count_chars(test_string)
+    if len(char_counts) == 1 or (len(char_counts) == 2 and "?" in char_counts):
+        total += 1
+    else:
+        min_solution = len(test_string)
+        strings = unknown(test_string)
+        for s in strings:
+            s_counts = count_chars(s)
+            if len(s_counts) == 1 or (len(s_counts) == 2 and "?" in s_counts):
+                min_solution = 1
+                break
+            else:
+                m_pattern = min_pattern(s)
+                min_solution = min(min_solution, len(m_pattern))
+        total = min_solution
+    print(f"Day {DAY} Part 2: {total}")
